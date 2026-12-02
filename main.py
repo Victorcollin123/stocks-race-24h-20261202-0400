@@ -15,6 +15,13 @@ bot makes +$7.70 with 33 trades and 0.84% maximum drawdown; tighter stops
 (100-150 bps) get shaken out by the one-minute noise and turn the dev grade
 negative. No re-entry and no top-ups: on this window they only add churn.
 
+Verified by grading the committed bot with the kit (grade-local, process
+driver): net PnL +$7.699575, return +0.77%, 33 trades over 4 symbols, win
+rate 0.75, maximum drawdown 0.8366%, fees $2.008710, 0 rejected, guardrails
+met, and the L1 regrade reproduced the action log byte for byte. At doubled
+fees the net PnL is still +$5.68, and the 90% bootstrap interval
+(+$1.11 .. +$15.02) stays positive throughout.
+
 Everything is integer arithmetic on the protocol's raw units, so two runs on
 the same bars produce the same orders byte for byte. No clock, no network, no
 files, no randomness, no environment: the only inputs are the bars the
